@@ -1,0 +1,32 @@
+esphome:
+  name: voice-preview
+  friendly_name: voice_preview
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: "74wy6G9+IkrDFmRI0TQ245Aa9/Sm2rqvl9JKGgvLqUA="
+
+ota:
+  - platform: esphome
+    password: "110d1d128612bf8b9055cf1407611a2b"
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Voice-Preview Fallback Hotspot"
+    password: "W5TYzuPIHL9d"
+
+captive_portal:
+    

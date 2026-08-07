@@ -1,0 +1,39 @@
+esphome:
+  name: voice32
+  friendly_name: voice32
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: "CSLDtlX1OIdthJs9k/oUjEaQWw8X4M/wc3+ar+8ZkJs="
+
+ota:
+  - platform: esphome
+    password: "34bfeddc75b9720d37f6186a066a3c76"
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Voice32 Fallback Hotspot"
+    password: "xxCvN2xI0sac"
+
+  manual_ip:
+    static_ip: 192.168.1.121
+    gateway: 192.168.1.1
+    subnet: 255.255.255.0
+    dns1: 8.8.8.8
+    dns2: 192.168.1.1
+
+captive_portal:
+    

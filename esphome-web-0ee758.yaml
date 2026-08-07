@@ -1,0 +1,35 @@
+esphome:
+  name: atom-echos3r
+  friendly_name: Atom Echo S3R Voice Assistant
+
+esp32:
+  board: esp32s3box
+  variant: esp32s3
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: "Nn1JY14UeDCerpbgloXgcdsIIBq7vwG8pWjG5kwUOWw="
+
+ota:
+  - platform: esphome
+    password: "72f77deb41e397e72791f73836f9e9e2"
+    
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "Atom-EchoS3R-Voice-Assistant"
+    password: ""
+
+captive_portal:
+
+packages:
+  remote_package_files:
+    url: https://github.com/m5stack/esphome-yaml
+    files: [common/atom-echos3r-satellite-base.yaml]
+    ref: main
+    refresh: 0s

@@ -1,0 +1,35 @@
+substitutions:
+  name: ha-voice-8mb-0a6e6d
+  friendly_name: Home Assistant Voice 0a6e6d
+
+packages:
+  Nabu Casa.Home Assistant Voice PE: github://esphome/home-assistant-voice-pe/home-assistant-voice.8mb.yaml
+
+esphome:
+  name: ${name}
+  name_add_mac_suffix: false
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32-s3-devkitc-1 # Use the exact board for your hardware (e.g., adafruit-feather-esp32s2)
+  framework:
+    type: esp-idf
+    sdkconfig_options:
+      CONFIG_ESP_MAIN_TASK_STACK_SIZE: "24576"
+    advanced:
+      ignore_efuse_mac_crc: false
+
+api:
+  encryption:
+    key: Lp695o3gDECcuFwl1U5y6k5oS1Vg1Wm+EbyE5fvSk3U=
+
+wifi:
+  ssid: "JAKE14_IOT"
+  password: "ReDnEcK13"
+
+  manual_ip:
+    static_ip: 192.168.1.195
+    gateway: 192.168.1.1
+    subnet: 255.255.255.0
+    dns1: 192.168.1.1
+    dns2: 8.8.8.8
