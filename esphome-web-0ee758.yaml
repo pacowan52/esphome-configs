@@ -14,7 +14,7 @@ esp32:
 
 remote_receiver:
   pin:
-    number: GPIO2
+    number: GPIO1
     inverted: true
     mode:
       input: true
