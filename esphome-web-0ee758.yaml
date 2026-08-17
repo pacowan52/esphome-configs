@@ -2,6 +2,11 @@ esphome:
   name: atom-echos3r
   friendly_name: Atom Echo S3R Voice Assistant
 
+wifi:
+  ssid: JAKE14_IOT
+  password: ReDnEcK13
+  use_address: 192.168.1.155
+  
 esp32:
   board: esp32-s3-devkitc-1
   framework:
