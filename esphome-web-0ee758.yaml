@@ -12,6 +12,10 @@ esp32:
   framework:
     type: arduino
 
+api:
+
+logger:
+
 remote_receiver:
   pin:
     number: GPIO1
