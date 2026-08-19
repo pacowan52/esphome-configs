@@ -21,7 +21,7 @@ ota:
 
 remote_receiver:
   pin:
-    number: GPIO2
+    number: GPIO5
     inverted: true
     mode:
       input: true
