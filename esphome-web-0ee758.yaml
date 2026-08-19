@@ -18,13 +18,20 @@ logger:
 
 remote_receiver:
   pin:
-    number: GPIO1
+    number: GPIO2
     inverted: true
     mode:
       input: true
       pullup: true
   dump: all
   tolerance: 25%
-  filter_symbols: 30   # optional — drops noise bursts shorter than 30 symbols
+  filter_symbols: 30
   idle: 25ms
   buffer_size: 2kb
+  on_nec:
+    then:
+      - homeassistant.event:
+          event: esphome.ir_received
+          data:
+            address: !lambda 'return format_hex(x.address);'
+            command: !lambda 'return format_hex(x.command);'
