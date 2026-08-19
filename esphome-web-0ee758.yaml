@@ -41,5 +41,14 @@ remote_receiver:
       - homeassistant.event:
           event: esphome.ir_received
           data:
+            protocol: "nec"
             address: !lambda 'return format_hex(x.address);'
             command: !lambda 'return format_hex(x.command);'
+  on_sony:
+    then:
+      - homeassistant.event:
+          event: esphome.ir_received
+          data:
+            protocol: "sony"
+            data: !lambda 'return format_hex(x.data);'
+            nbits: !lambda 'return std::to_string(x.nbits);'
