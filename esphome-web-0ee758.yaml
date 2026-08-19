@@ -16,6 +16,9 @@ api:
 
 logger:
 
+ota:
+  - platform: esphome
+
 remote_receiver:
   pin:
     number: GPIO2
